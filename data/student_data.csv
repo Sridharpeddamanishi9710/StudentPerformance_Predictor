@@ -1,0 +1,11 @@
+StudentID,Gender,Age,ParentalEducation,StudyHours,Attendance,PreviousGrade,InternetAccess,Pass
+1,Male,16,High School,3.5,95,70,Yes,1
+2,Female,17,Bachelor,2,85,60,No,0
+3,Male,16,High School,4,90,80,Yes,1
+4,Female,17,Master,1.5,75,55,No,0
+5,Male,15,High School,5,98,85,Yes,1
+6,Female,16,Bachelor,2.5,88,65,No,0
+7,Male,17,Master,2,70,50,Yes,0
+8,Female,15,PhD,4,99,90,Yes,1
+9,Male,16,Bachelor,3,89,72,No,1
+10,Female,17,High School,1,80,40,Yes,0

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance Predictor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: linear-gradient(120deg, #2980b9, #6dd5fa, #ffffff 70%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255,255,255,0.97);
+            max-width: 410px;
+            margin: 40px auto 0 auto;
+            border-radius: 18px;
+            box-shadow: 0 10px 24px rgba(44, 62, 80, 0.15);
+            padding: 40px 25px 30px 25px;
+            text-align: center;
+            position: relative;
+        }
+        h2 {
+            color: #1565c0;
+            margin-bottom: 14px;
+            font-size: 1.5em;
+        }
+        .floating-result {
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 210px;
+            max-width: 320px;
+            padding: 14px 18px 12px 18px;
+            background: #d1e7dd;
+            color: #143b2b;
+            border: 2px solid #44b09e;
+            border-radius: 12px;
+            font-size: 1.04em;
+            font-weight: 500;
+            box-shadow: 0 5px 14px rgba(44,62,80,0.13);
+            z-index: 10;
+            text-align: center;
+            animation: fadeIn 0.8s;
+        }
+        .floating-result.hide {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+        .result-title {
+            font-weight: bold;
+            font-size: 1em;
+            margin-bottom: 7px;
+            color: #178769;
+            letter-spacing: 0.5px;
+        }
+        form {
+            margin-top: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 1em;
+            color: #2e5fa5;
+            text-align: left;
+        }
+        input, select {
+            margin-bottom: 15px;
+            padding: 10px 12px;
+            width: 100%;
+            border: 1.5px solid #b0bec5;
+            border-radius: 7px;
+            font-size: 1em;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            border-color: #3887c9;
+        }
+        button {
+            background: linear-gradient(90deg, #1976d2, #26c6da);
+            color: white;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 7px;
+            padding: 12px 0;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(30,136,229,0.10);
+            cursor: pointer;
+            transition: background 0.18s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #1565c0, #00acc1);
+        }
+        button:active {
+            transform: scale(0.97);
+            filter: brightness(0.94);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-14px);}
+            to   { opacity: 1; transform: none;}
+        }
+        @media (max-width: 600px) {
+            .container {
+                margin: 8vw 2vw 2vw 2vw;
+                padding: 18px 4vw 18px 4vw;
+                max-width: 98vw;
+            }
+            h2 {
+                font-size: 1.15em;
+            }
+            input, select, button {
+                font-size: 0.96em;
+            }
+            .floating-result {
+                min-width: 130px;
+                max-width: 94vw;
+                padding: 10px 9px 9px 9px;
+                font-size: 0.94em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="{{ url_for('static', filename='image.png') }}"
+     alt="Student Predictor Logo"
+     style="margin-bottom: 10px; border-radius: 10px; max-width: 90px;" />
+
+        <h2>🎓 Student Performance Predictor</h2>
+        {% if prediction_text %}
+            <div class="floating-result" id="result-box">
+                <div class="result-title">Prediction Result</div>
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+        <form action="/predict" method="post">
+            <label for="Gender">Gender</label>
+            <select name="Gender" id="Gender" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="0">Female</option>
+                <option value="1">Male</option>
+            </select>
+            <label for="Age">Age</label>
+            <input type="number" name="Age" id="Age" min="10" max="25" step="1" required placeholder="Age">
+            <label for="ParentalEducation">Parental Education</label>
+            <select name="ParentalEducation" id="ParentalEducation" required>
+                <option value="" disabled selected>Select Education</option>
+                <option value="0">None</option>
+                <option value="1">School</option>
+                <option value="2">Graduate</option>
+            </select>
+            <label for="StudyHours">Study Hours Per Day</label>
+            <input type="number" name="StudyHours" id="StudyHours" min="0" max="12" step="0.1" required placeholder="E.g., 3.5">
+            <label for="Attendance">Attendance (%)</label>
+            <input type="number" name="Attendance" id="Attendance" min="0" max="100" step="1" required placeholder="E.g., 86">
+            <label for="PreviousGrade">Previous Grade</label>
+            <input type="number" name="PreviousGrade" id="PreviousGrade" min="0" max="100" step="1" required placeholder="E.g., 75">
+            <label for="InternetAccess">Internet Access</label>
+            <select name="InternetAccess" id="InternetAccess" required>
+                <option value="" disabled selected>Select</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+            <button type="submit">🔍 Predict Performance</button>
+        </form>
+    </div>
+    <div style="text-align:center; color: #5e7892; font-size: 1em; margin-top: 18px;">
+        Built by <b>Sridhar Pedhamanishi</b> &middot; Powered by Flask &amp; Machine Learning
+    </div>
+    <script>
+        // Auto-hide result after a few seconds
+        window.onload = function() {
+            var resultBox = document.getElementById("result-box");
+            if (resultBox) {
+                setTimeout(function() {
+                    resultBox.classList.add("hide");
+                }, 3500); // disappear after 3.5 seconds
+            }
+        }
+    </script>
+</body>
+</html>
